@@ -21,5 +21,6 @@ in
     ./users
     ./bundles
     ./quickshell
+    ./hyprland
   ]
   importHelpers

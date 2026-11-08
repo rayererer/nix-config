@@ -19,7 +19,7 @@ in {
 
   config = lib.mkIf cfg.enable {
     wayland.windowManager.hyprland = {
-      settings = lib.mkMerge [
+      settings.config = lib.mkMerge [
         {
           general = lib.mkIf hyprCfg.noBordersOrGaps {
             border_size = 0;

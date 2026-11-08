@@ -7,12 +7,21 @@
   hyprCfg = config.my.desktops.hyprland;
   cfg = hyprCfg.moduleCfg.monitors;
   availableMonitors = {
-    homeVmSamsung = "Virtual-1,2560x1440@240,auto,1";
-    homeVmROG = "Virtual-2,2560x1440@144,auto,1";
-    homeSamsung = "DP-1,2560x1440@240,auto,1";
-    homeROG = "DP-2,2560x1440@144,auto,1";
-    schoolLaptop = "Virtual-1, 1920x1080@60, auto, 1";
-    schoolHard = "eDP-1, 1920x1080@60, auto, 1";
+    homeSamsung = {
+      output = "DP-1";
+      mode = "2560x1440@240";
+      scale = "1";
+    };
+    homeROG = {
+      output = "DP-2";
+      mode = "2560x1440@144";
+      scale = "1";
+    };
+    schoolHard = {
+      output = "eDP-1";
+      mode = "1920x1080@60";
+      scale = "1";
+    };
   };
 in {
   options.my.desktops.hyprland = {

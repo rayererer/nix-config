@@ -24,7 +24,7 @@ in {
 
   config = lib.mkIf cfg.enable {
     wayland.windowManager.hyprland = {
-      settings = {
+      settings.config = {
         input = {
           accel_profile = lib.mkIf hyprCfg.turnOffMouseAccel "flat";
         };

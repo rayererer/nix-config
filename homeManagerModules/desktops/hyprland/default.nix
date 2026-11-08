@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  helpers,
   ...
 }: let
   hyprCfg = config.my.desktops.hyprland;

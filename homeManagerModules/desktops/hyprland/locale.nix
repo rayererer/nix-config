@@ -14,7 +14,7 @@ in {
 
   config = lib.mkIf cfg.moduleCfg.locale.enable {
     wayland.windowManager.hyprland = {
-      settings = {
+      settings.config = {
         input = {
           kb_layout = "se";
         };

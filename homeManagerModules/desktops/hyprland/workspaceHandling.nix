@@ -2,10 +2,13 @@
   pkgs,
   lib,
   config,
+  helpers,
   ...
 }: let
   hyprCfg = config.my.desktops.hyprland;
   cfg = hyprCfg.moduleCfg.workspaceHandling;
+
+  inherit (helpers.hyprland.hyprlandHelpers) dsp bind;
 in {
   options.my.desktops.hyprland = {
     moduleCfg.workspaceHandling = {
@@ -23,8 +26,8 @@ in {
               i: let
                 ws = i + 1;
               in [
-                "$mainMod, code:1${toString i}, workspace, ${toString ws}"
-                "$mainMod $moveMod, code:1${toString i}, movetoworkspace, ${toString ws}"
+                (bind "${hyprCfg.mainModKey} + code:1${toString i}" (dsp.focusWorkspace ws))
+                (bind "${hyprCfg.mainModKey} + ${hyprCfg.moveModKey} + code:1${toString i}" (dsp.moveToWorkspace ws))
               ]
             )
             9

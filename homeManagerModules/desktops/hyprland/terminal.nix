@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  helpers,
   ...
 }: let
   deskCfg = config.my.desktops;
@@ -9,6 +10,8 @@
   terminalCfg = config.my.terminals;
   hyprTerminalCfg = hyprCfg.terminal;
   cfg = hyprCfg.moduleCfg.terminal;
+
+  inherit (helpers.hyprland.hyprlandHelpers) dsp bind;
 in {
   options.my.desktops.hyprland = {
     moduleCfg.terminal = {
@@ -28,7 +31,7 @@ in {
     wayland.windowManager.hyprland = {
       settings = {
         bind = [
-          "$mainMod, ${hyprTerminalCfg.keyBind}, exec, $launchApp ${terminalCfg.default}"
+          (bind "${hyprCfg.mainModKey} + ${hyprTerminalCfg.keyBind}" (dsp.exec "${deskCfg.appLaunchPrefix} ${terminalCfg.default}"))
         ];
       };
     };

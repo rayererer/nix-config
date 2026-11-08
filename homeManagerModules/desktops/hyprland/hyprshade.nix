@@ -2,11 +2,14 @@
   pkgs,
   lib,
   config,
+  helpers,
   ...
 }: let
   hyprCfg = config.my.desktops.hyprland;
   cfg = hyprCfg.hyprshade;
   blueLightCfg = cfg.blueLightFilterTimes;
+
+  inherit (helpers.hyprland.hyprlandHelpers) dsp;
 in {
   options.my.desktops.hyprland = {
     hyprshade = {
@@ -71,8 +74,8 @@ in {
         wayland.windowManager.hyprland = {
           systemd.variables = ["HYPRLAND_INSTANCE_SIGNATURE"];
           settings = {
-            exec = [
-              "hyprshade auto"
+            dispatch = [
+              (dsp.exec "sleep 1 && hyprshade auto")
             ];
           };
         };

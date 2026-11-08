@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  helpers,
   ...
 }: let
   deskCfg = config.my.desktops;
@@ -9,6 +10,8 @@
   browserCfg = config.my.browsers;
   hyprBrowserCfg = hyprCfg.browser;
   cfg = hyprCfg.moduleCfg.browser;
+
+  inherit (helpers.hyprland.hyprlandHelpers) dsp bind;
 in {
   options.my.desktops.hyprland = {
     moduleCfg.browser = {
@@ -28,7 +31,10 @@ in {
     wayland.windowManager.hyprland = {
       settings = {
         bind = [
-          "$mainMod, ${hyprBrowserCfg.keyBind}, exec, $launchApp ${browserCfg.${browserCfg.default}.launchCommand}"
+          (
+            bind "${hyprCfg.mainModKey} + ${hyprBrowserCfg.keyBind}"
+            (dsp.exec "${deskCfg.appLaunchPrefix} ${browserCfg.${browserCfg.default}.launchCommand}")
+          )
         ];
       };
     };

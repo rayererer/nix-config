@@ -2,12 +2,15 @@
   pkgs,
   lib,
   config,
+  helpers,
   ...
 }: let
   deskCfg = config.my.desktops;
   hyprCfg = deskCfg.hyprland;
   hyprAppLaunchCfg = hyprCfg.appLauncher;
   cfg = hyprCfg.moduleCfg.appLauncher;
+
+  inherit (helpers.hyprland.hyprlandHelpers) dsp bind;
 in {
   options.my.desktops.hyprland = {
     moduleCfg.appLauncher = {
@@ -41,7 +44,7 @@ in {
     wayland.windowManager.hyprland = {
       settings = {
         bind = [
-          "$mainMod, ${hyprAppLaunchCfg.keyBind}, exec, ${deskCfg.runners.${hyprAppLaunchCfg.default}.launchCommand}"
+          (bind "${hyprCfg.mainModKey} + ${hyprAppLaunchCfg.keyBind}" (dsp.exec "${deskCfg.runners.${hyprAppLaunchCfg.default}.launchCommand}"))
         ];
       };
     };

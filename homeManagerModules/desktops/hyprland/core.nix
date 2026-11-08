@@ -2,16 +2,19 @@
   pkgs,
   lib,
   config,
+  helpers,
   ...
 }: let
   deskCfg = config.my.desktops;
   hyprCfg = deskCfg.hyprland;
   cfg = hyprCfg.moduleCfg.core;
 
+  inherit (helpers.hyprland.hyprlandHelpers) dsp bind;
+
   quitCommand =
     if hyprCfg.useUWSM
-    then "exec, uwsm stop"
-    else "exit,";
+    then (dsp.exec "uwsm stop")
+    else dsp.exit;
 in {
   options.my.desktops.hyprland = {
     moduleCfg.core = {
@@ -42,15 +45,9 @@ in {
   config = lib.mkIf cfg.enable {
     wayland.windowManager.hyprland = {
       settings = {
-        "$launchApp" = deskCfg.appLaunchPrefix;
-
-        "$mainMod" = hyprCfg.mainModKey;
-        "$moveMod" = hyprCfg.moveModKey;
-        "$resizeMod" = hyprCfg.resizeModKey;
-
         bind = [
-          "$mainMod, Q, killactive,"
-          "$mainMod, BACKSPACE, ${quitCommand}"
+          (bind "${hyprCfg.mainModKey} + Q" dsp.closeWindow)
+          (bind "${hyprCfg.mainModKey} + BACKSPACE" quitCommand)
         ];
       };
     };

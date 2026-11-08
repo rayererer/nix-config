@@ -2,23 +2,14 @@
   pkgs,
   lib,
   config,
+  helpers,
   ...
 }: let
   hyprCfg = config.my.desktops.hyprland;
   cfg = hyprCfg.moduleCfg.windowNavigation;
 
-  # Pass input in the format:
-  # {
-  #   mods = "modKey(s)";
-  #   dispatcher = "hyprlandDispatcher";
-  #   actions = [ "leftAction" "downAction" "upAction" "rightAction" ]
-  # }
-  # so for example:
-  # {
-  #   mods = "$mainMod SHIFT";
-  #   dispatcher = "swapwindow"
-  #   actions = ["l" "d" "u" "r"]
-  # }
+  inherit (helpers.hyprland.hyprlandHelpers) bind dsp;
+
   forEveryDirection = {
     mods,
     dispatcher,
@@ -31,7 +22,8 @@
           builtins.genList (
             i: let
               directions = ["leftKey" "downKey" "upKey" "rightKey"];
-            in "${mods}, ${directionSet.${builtins.elemAt directions i}}, ${dispatcher}, ${builtins.elemAt actions i}"
+            in
+              bind "${mods} + ${directionSet.${builtins.elemAt directions i}}" (dispatcher (builtins.elemAt actions i))
           )
           4
       )
@@ -51,25 +43,25 @@ in {
           # Moving focus
           forEveryDirection
           {
-            mods = "$mainMod";
-            dispatcher = "movefocus";
-            actions = ["l" "d" "u" "r"];
+            mods = hyprCfg.mainModKey;
+            dispatcher = dsp.focus;
+            actions = ["left" "down" "up" "right"];
           }
           ++
           # Moving Windows
           forEveryDirection
           {
-            mods = "$mainMod $moveMod";
-            dispatcher = "swapwindow";
-            actions = ["l" "d" "u" "r"];
+            mods = "${hyprCfg.mainModKey} + ${hyprCfg.moveModKey}";
+            dispatcher = dsp.swap;
+            actions = ["left" "down" "up" "right"];
           }
           ++
           # Resizing Windows
           forEveryDirection
           {
-            mods = "$mainMod $resizeMod";
-            dispatcher = "resizeactive";
-            actions = ["-60 0" "0 60" "0 -60" "60 0"];
+            mods = "${hyprCfg.mainModKey} + ${hyprCfg.resizeModKey}";
+            dispatcher = dsp.resize;
+            actions = [["-60" "0"] ["0" "60"] ["0" "-60"] ["60" "0"]];
           };
       };
     };

@@ -2,10 +2,13 @@
   pkgs,
   lib,
   config,
+  helpers,
   ...
 }: let
   hyprCfg = config.my.desktops.hyprland;
   cfg = hyprCfg.moduleCfg.windowControlling;
+
+  inherit (helpers.hyprland.hyprlandHelpers) dsp bind bindOpts;
 in {
   options.my.desktops.hyprland = {
     moduleCfg.windowControlling = {
@@ -32,13 +35,11 @@ in {
     wayland.windowManager.hyprland = {
       settings = {
         bind = [
-          "$mainMod, ${hyprCfg.fullscreenKey}, fullscreen"
-          "$mainMod, ${hyprCfg.floatingKey}, togglefloating"
-        ];
+          (bind "${hyprCfg.mainModKey} + ${hyprCfg.fullscreenKey}" dsp.fullscreen)
+          (bind "${hyprCfg.mainModKey} + ${hyprCfg.floatingKey}" dsp.toggleFloating)
 
-        bindm = [
-          "$mainMod, mouse:272, movewindow"
-          "$mainMod, mouse:273, resizewindow"
+          (bindOpts "${hyprCfg.mainModKey} + mouse:272" dsp.drag {mouse = true;})
+          (bindOpts "${hyprCfg.mainModKey} + mouse:273" dsp.mouseResize {mouse = true;})
         ];
       };
     };
