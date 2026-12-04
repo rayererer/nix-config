@@ -8,14 +8,16 @@
   cfg = hyprCfg.moduleCfg.monitors;
   availableMonitors = {
     homeSamsung = {
-      output = "DP-1";
+      output = "desc:Samsung Electric Company LC27G7xT H4ZNA02155";
       mode = "2560x1440@240";
       scale = "1";
+      position = "auto-center-left";
     };
     homeROG = {
-      output = "DP-2";
+      output = "desc:ASUSTek COMPUTER INC ROG PG278QR #ASMMXfXCBXrd";
       mode = "2560x1440@144";
       scale = "1";
+      position = "auto-center-right";
     };
     schoolHard = {
       output = "eDP-1";
