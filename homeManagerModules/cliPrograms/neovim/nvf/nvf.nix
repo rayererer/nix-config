@@ -11,7 +11,7 @@
   cfg = nvimCfg.moduleCfg.nvf;
 in {
   imports = [
-    inputs.nvf.homeManagerModules.default
+    inputs.nvf.homeModules.default
   ];
 
   options.my.cliPrograms.neovim = {
